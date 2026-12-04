@@ -1,6 +1,6 @@
 # iFlowScope – Terms of Use and Licence
 
-*Version 1.0 · effective 1 December 2026 · applies to iFlowScope 1.0.0 and later*
+*Version 1.1 · effective 4 December 2026 · applies to iFlowScope 1.0.1 and later*
 *Publisher: SunilMavachee (GitHub: smavachee) · Contact: s.mavachee@gmail.com*
 
 By installing or using the iFlowScope browser extension ("the Software") you agree to these Terms. If you do not agree, do not install or use it.
@@ -36,7 +36,7 @@ The Software is designed for development, test and pre-production tenants. It bl
 
 ## 6. Generated recommendations disclaimer
 
-While live tenant data is read directly from your SAP session, any tool-generated code or screen recommendations (code snippets, scripts, function libraries, scenario patterns, root-cause suggestions, specifications) are rule-based approximations and may vary by SAP release/version. Due to standalone extension limitations, results may not always be 100% accurate – for higher precision, you may enable the optional AI Plugin in Settings (if permitted by your organization). **Always validate in DEV / QAS / PRE before use.**
+While live tenant data is read directly from your SAP session, any tool-generated code or screen recommendations (code snippets, scripts, function libraries, scenario patterns, root-cause suggestions, specifications, and schemas, samples and comparisons produced by XSD Studio) are rule-based approximations and may vary by SAP release/version. Due to standalone extension limitations, results may not always be 100% accurate – for higher precision, you may enable the optional AI Plugin in Settings (if permitted by your organization). **Always validate in DEV / QAS / PRE before use.**
 
 ## 7. No warranty
 

@@ -1,4 +1,4 @@
-# iFlowScope 1.0.0 – Configuration Guide
+# iFlowScope 1.0.1 – Configuration Guide
 
 Step-by-step setup, non-production guardrails and AI Plugin configuration.
 
@@ -9,7 +9,7 @@ Part B (Steps 5–8) is optional for developers on DEV. Part C (Step 9) is the o
 
 | You need | Notes |
 |---|---|
-| **Google Chrome** 120 or later | v1.0.0 supports Chrome only. Edge, Brave and other Chromium browsers are planned. |
+| **Google Chrome** 120 or later | v1.0.x supports Chrome only. Edge, Brave and other Chromium browsers are planned. |
 | A **non-production** Cloud Integration tenant | DEV, QAS or PRE on `*.hana.ondemand.com` / `*.sapcloud.cn`. Production is blocked. |
 | Your normal SAP user | At least `MonitoringDataRead` and `WorkspacePackagesRead`. |
 | Optional – two service keys from your BTP admin | Service **SAP Process Integration Runtime**, key type ClientId/Secret: plan **api** (API key, Step 6) and plan **integration-flow** with role `ESBMessaging.send` (runtime key, Step 7). |
@@ -129,7 +129,7 @@ Runs your Groovy, UDFs and XSLT on the DEV tenant. Never installed on QAS or PRE
 
 # Part C – Optional AI Plugin
 
-Out of the box, v1.0.0 runs completely standalone using local rule-based checks. While live tenant metadata is read directly from your active SAP session, any tool-generated code or screen recommendations are rule-based approximations and may vary depending on your SAP release and system version. To unlock higher contextual accuracy for scripts, libraries and root-cause suggestions, enable the optional AI Plugin.
+Out of the box, iFlowScope runs completely standalone using local rule-based checks. While live tenant metadata is read directly from your active SAP session, any tool-generated code or screen recommendations are rule-based approximations and may vary depending on your SAP release and system version. To unlock higher contextual accuracy for scripts, libraries and root-cause suggestions, enable the optional AI Plugin.
 
 ## Step 9 – Enable and configure the AI Plugin
 
@@ -157,6 +157,12 @@ When the AI Plugin is on, **✦ Explain** on the error card and the AI pages use
 
 ---
 
+## XSD Studio – no setup needed
+
+XSD Studio (new in 1.0.1) works out of the box and needs no keys or tenant. Open it from **full panel → Build → XSD Studio**, the toolbar popup, or **Alt + Shift + X**; it opens in its own tab. The ✨ AI button appears only when the AI Plugin (Step 9) is on, and rule-based commands work without it. Full walkthrough: [XSD_STUDIO.md](XSD_STUDIO.md).
+
+---
+
 ## Done when
 
 - [ ] Mini panel shows below Deploy on your DEV / QAS / PRE tenants
@@ -164,6 +170,7 @@ When the AI Plugin is on, **✦ Explain** on the error card and the AI pages use
 - [ ] Tier checked on each tenant
 - [ ] DEV (optional): Developer features on, API key connected, runtime key tested, Script Runner ready
 - [ ] AI Plugin tested (optional, if permitted)
+- [ ] XSD Studio opens (Alt + Shift + X)
 
 ## Quick fixes
 
@@ -177,7 +184,7 @@ When the AI Plugin is on, **✦ Explain** on the error card and the AI pages use
 | Test connection 401 / 403 | Use the runtime (*integration-flow*) key, not the API key. |
 | Script Runner install blocked | Only on DEV – check the tier (Step 4). |
 | "The optional AI Plugin is off" | Step 9 – only if your organization permits AI tools. |
-| AI endpoint "not granted" | v1.0.0 supports the standard provider endpoints only; custom AI hosts and proxies are planned. |
+| AI endpoint "not granted" | v1.0.x supports the standard provider endpoints only; custom AI hosts and proxies are planned. |
 
 ## Before you share screenshots
 
