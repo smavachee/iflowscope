@@ -1,8 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Configuration guide
-    url: https://github.com/smavachee/iflowscope/blob/main/CONFIG_GUIDE.md
-    about: One-time setup, non-production guardrail and AI Plugin.
-  - name: Security issue (private)
-    url: mailto:s.mavachee@gmail.com
-    about: Please report security problems by e-mail, not as a public issue.
