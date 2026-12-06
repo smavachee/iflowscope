@@ -1,6 +1,6 @@
 # iFlowScope – Terms of Use and Licence
 
-*Version 1.1 · effective 4 December 2026 · applies to iFlowScope 1.0.1 and later*
+*Version 1.1 · effective 5 December 2026 · applies to iFlowScope 1.0.2 and later (replaces version 1.0 of 4 December 2026)*
 *Publisher: SunilMavachee (GitHub: smavachee) · Contact: s.mavachee@gmail.com*
 
 By installing or using the iFlowScope browser extension ("the Software") you agree to these Terms. If you do not agree, do not install or use it.
@@ -30,13 +30,13 @@ The Software is designed for development, test and pre-production tenants. It bl
 
 ## 5. Your responsibility
 
-- You use the Software with your own SAP user and authorizations. Any change you make with it (only possible after you switch on Developer features) is your action and your responsibility.
-- You are responsible for complying with your organization's policies, in particular before enabling Developer features or the optional AI Plugin.
+- You use the Software with your own SAP user and authorizations. The Software only reads your tenant; any change you make in SAP based on what it shows is your action and your responsibility.
+- You are responsible for complying with your organization's policies, in particular before enabling the optional AI Plugin.
 - **AI Plugin:** enable it only if your organization permits the use of AI tools. When enabled, only your prompt or the snippet you select is sent to the AI provider you configure; that provider's terms apply. AI output can be wrong.
 
 ## 6. Generated recommendations disclaimer
 
-While live tenant data is read directly from your SAP session, any tool-generated code or screen recommendations (code snippets, scripts, function libraries, scenario patterns, root-cause suggestions, specifications, and schemas, samples and comparisons produced by XSD Studio) are rule-based approximations and may vary by SAP release/version. Due to standalone extension limitations, results may not always be 100% accurate – for higher precision, you may enable the optional AI Plugin in Settings (if permitted by your organization). **Always validate in DEV / QAS / PRE before use.**
+While live tenant data is read directly from your SAP session, any tool-generated code or screen recommendations (code snippets, scripts, function libraries, root-cause suggestions, specifications, and schemas, samples and comparisons produced by XSD Studio) are rule-based approximations and may vary by SAP release/version. Due to standalone extension limitations, results may not always be 100% accurate – for higher precision, you may enable the optional AI Plugin in Settings (if permitted by your organization). **Always validate in DEV / QAS / PRE before use.**
 
 ## 7. No warranty
 
@@ -65,6 +65,9 @@ This licence ends automatically if you breach these Terms. You can end it at any
 ## 13. Changes
 
 The publisher may update these Terms; the current version is always in this repository. Continued use after an update means you accept the updated Terms.
+
+- **Version 1.1 (5 December 2026, iFlowScope 1.0.2):** section 5 reworded because the Software is now read-only (the references to Developer features were removed); "scenario patterns" removed from section 6 because the Scenario Library was removed.
+- **Version 1.0 (4 December 2026, iFlowScope 1.0.1):** first version.
 
 ## 14. Governing law
 

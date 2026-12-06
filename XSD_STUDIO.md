@@ -1,4 +1,4 @@
-# iFlowScope 1.0.1 – XSD Studio Guide
+# iFlowScope – XSD Studio Guide
 
 <img src="images/logo.png" alt="iFlowScope" width="72" align="right">
 
@@ -16,12 +16,12 @@ It runs entirely in your browser and opens in its own tab. It does not need a CP
 
 Use any of these:
 
-- **Panel:** open the full panel, then go to **Build → XSD Studio** (marked *NEW*). This tab is a launcher. It shows a feature overview, a paste box, and the open iFlow's own XSD, WSDL and EDMX resources, each with an **Open in XSD Studio** button.
+- **Panel:** open the full panel, then go to **Documentation → XSD Studio**. This tab is a launcher. It shows a feature overview, a paste box, and the open iFlow's own XSD, WSDL and EDMX resources, each with an **Open in XSD Studio** button.
 - **Toolbar popup:** click the iFlowScope icon, then the **XSD Studio** card.
 - **Keyboard:** press **Alt + Shift + X** on any page. You can change the shortcut at `chrome://extensions/shortcuts`.
 - **From a payload:** in the payload viewers (for example in Trace), the **XSD** button on an XML or JSON payload sends that payload straight to the studio.
 
-The studio always opens as a full browser tab, not inside the side panel. In 1.0.1 it is not listed in the Alt + Shift + K command palette.
+The studio always opens as a full browser tab, not inside the side panel. The Ctrl+K search (Alt + Shift + K) lists it as *Open XSD Studio*, which opens the launcher page.
 
 ## The screen at a glance
 
@@ -33,7 +33,7 @@ The studio always opens as a full browser tab, not inside the side panel. In 1.0
 | **Right-hand tabs** | **Properties** (occurrence, restrictions, documentation, XPath) · **Schema** (namespaces, naming) · **Problems** · **Output** · **Compare** · **Test** · **SAP** |
 | **Status bar** | Source format, last change, *🔒 Runs locally – nothing leaves your browser*, version |
 
-### Colour legend
+### Color legend
 
 The legend is shown under the tree.
 
@@ -43,7 +43,7 @@ The legend is shown under the tree.
 | Blue **{ }** | Complex element |
 | Teal **•** | Simple (leaf) element |
 | Magenta **@** | Attribute |
-| Type chip colour | Type family: text, number, date / time, boolean, other |
+| Type chip color | Type family: text, number, date / time, boolean, other |
 | `1` solid | Required, single |
 | `0..1` dashed | Optional, single |
 | `1..n` filled indigo | Required, repeating |
@@ -119,7 +119,7 @@ move City under Address
 wrap Street, City, Zip in Address
 flatten Address
 make all optional
-standardise names to Pascal
+standardize names to Pascal
 repair namespaces
 fix all
 ```
@@ -134,9 +134,9 @@ In **Properties**, click a preset (**1..1 required**, **0..1 optional**, **1..n 
 
 - Set or change the **target namespace** and its prefix.
 - **Add** and **remove** extra namespaces, **rename** a prefix and **merge** namespaces.
-- **Standardise:** lower-case, consistent URNs, with an optional pattern such as `urn:mycompany:cpi:{root}`.
+- **Standardize:** lower-case, consistent URNs, with an optional pattern such as `urn:mycompany:cpi:{root}`.
 - **Repair:** fixes missing or duplicate prefixes and the qualified form.
-- **Names:** standardise to PascalCase, camelCase or snake_case. Short acronyms such as *ID* or *VAT* are kept.
+- **Names:** standardize to PascalCase, camelCase or snake_case. Short acronyms such as *ID* or *VAT* are kept.
 - **Types:** convert types in bulk. The studio warns you and drops any facets the new type does not allow.
 
 ## 5. Validate and auto-repair
@@ -214,7 +214,7 @@ Your current work is autosaved in this browser. **Ctrl + S** saves a named draft
 | Ctrl + F | Find (filters the tree) |
 | Alt + Shift + X | Open XSD Studio from any page |
 
-## Known limitations (1.0.1)
+## Known limitations
 
 - Excel import supports **.xlsx** only. The older .xls format is not supported.
 - `import` and `include` references in WSDL and XSD files are not fetched. Only the inline schema is used.
