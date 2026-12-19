@@ -2,9 +2,95 @@
 
 All notable changes to iFlowScope are listed here. Versions follow `MAJOR.MINOR.PATCH`; the Chrome Web Store version always increases.
 
-## 1.0.2 – Simpler and read-only (December 2026)
+## 1.0.3 – From diagnosis to handover (December 2026)
 
-**Update of 1.0.1.** Chrome installs it automatically for everyone who has iFlowScope; favorites, saved views, snippets, XSD Studio drafts and the AI Plugin settings carry over. The store name is now **iFlowScope – Developer Tools for SAP CPI, iFlows and Integration Suite** (it was *iFlowScope for SAP CPI – Integration Suite Monitor & Debugger*).
+Google Chrome, Microsoft Edge, Brave and other Chromium browsers (Manifest V3) · free, proprietary (closed-source)
+
+**Menu**
+- One menu model: *Start here* (Trace, Messages, Interface Spec, Flow Map) on top, then Flows (Landscape, Follow a Message, Flow Health), Documentation (Package Inventory, Environment Diff, XSD Studio), Tenant and Toolbox. The mini panel uses the same pages.
+- "Message Trace" is renamed **Follow a Message**, "Process health" is **Flow Health**. Favorites move automatically.
+
+**Messages – find the failing layer**
+- Root cause by layer for a failed run: CPI code · network or Cloud Connector · TLS and trust · authentication · target system. Each layer shows passed, failed or not checked, with the failing channel's host, port, proxy type, Location ID, authentication and alias (deployed or missing).
+- **Copy root-cause summary** – plain text for the Basis or network team. For Cloud Connector problems it links to SAP's Connectivity Test (iFlowScope never pings a system).
+- **Save as test case** from a traced run (input of the first traced step, output of the last, run status), kept in this browser.
+- **Download a run** as one HTML report or a ZIP, with e-mail addresses, phone numbers, IBANs, card numbers, tokens and secret fields masked in the browser.
+- The list fits a 14-inch laptop: start time and duration share a column, filters wrap.
+
+**Documentation – hand it over**
+- Technical Specification + Mapping Document in four formats: **HTML, Word (.docx), Markdown and Print / PDF**, from one row of buttons. Message mappings get the same row.
+- Optional **Document details** (created by, version, title, reference, purpose, business process details) are applied to every format and kept per iFlow.
+- **Test cases (n)** on the specification: mark each case positive or negative, see Pass / Fail from the run, **Copy as cURL**, **Export Postman collection** and generate a **Unit Test Document**. Credentials are always placeholders.
+- **Alias check**: every credential and key alias of the iFlow against Security Material and the Keystore (deployed, missing, expired, wrong type, set at runtime).
+- **Schedules**: timer and polling channels in plain words, with expected versus seen runs in the last 24 hours.
+
+**Flows**
+- Follow a Message shows a **hop chain**: one card per iFlow with status and duration, the ProcessDirect or JMS link and the wait between hops, the end-to-end time on top, and **Diagnose this hop** on the failed one.
+- Flow Health: the 7-day chart scales to the busiest day, labels every bar and marks today; the trend has its own title.
+
+**Package Inventory and Environment Diff**
+- **Package cutover check**: every unique endpoint of a package with resolved parameters, missing aliases, expiring certificates and Location IDs, rated Ready / Warn / Missing, exported as an Excel matrix with a "Live test in SAP" column.
+- **Environment Diff live**: compare a package with the same package on another open tenant tab – no export and import. Scripts and mappings are compared by content, aliases by presence; each iFlow shows Match or Drift and the page shows the drift count.
+
+**Tenant**
+- **Needs attention** cards on Health: certificates that expire (with the iFlows they break), log level left on TRACE or DEBUG, JMS backlog, deployment errors and failed runs, each with one click to the item.
+- Artifacts: **ghosted** iFlows (deployed but in no package) and **possible duplicates** (same name or same steps and channels), from the saved tenant read.
+
+**XSD Studio**
+- Opens in **Advanced** mode with the **Grid** canvas; Simple and Tree stay one click away and are remembered.
+- Documentation output with Document details and HTML, Word, Markdown and Print / PDF (structure plus mapping sheet).
+
+**Look and feel**
+- Softer dark mode (no pure black, gentler borders and header), clearer spacing and hierarchy on smaller screens.
+- Diagram labels wrap by their measured width.
+
+**Load on the tenant**
+- Everything above reads data iFlowScope already loads or one cached request: Security Material and Keystore names (10 minutes), the log-level check (one request, cached), schedule runs (10 minutes). Environment Diff live reads the other tenant with GET requests only. No new write.
+
+**Earlier 1.0.3 changes**
+
+**Navigation and panels**
+- The full panel docks at the right, floats (drag the blue header, resize from the corner) or fills the window (⛶). The mode and position are remembered and kept inside the window.
+- The mini panel can be dragged anywhere by its header; ⇥ docks it again below Deploy. Its error card opens on the side with room.
+- Compact menu mode for the mini panel (footer toggle, remembered): a short list with Trace first, Messages with the failed count of the latest runs, Spec and Flow Map, then Go to: Search (Ctrl+K), Jump to (Cloud Integration pages) and Recent.
+- Theme toggle in the full panel header and the mini panel footer: Auto (follows the system) → Light → Dark.
+- The mini panel menu is one "All pages" list with Favorites first; single-page groups open directly.
+- Quiet badges on SAP's package Artifacts list, direct links from a message into the Cloud Integration monitor, and first-run tips.
+
+**Optional one-click Trace (the only write)**
+- Settings → Read-only & non-production → "Trace switch" (off by default). When on, Trace in the mini panel, Messages and the trace view sets the iFlow's log level to TRACE in Cloud Integration, on DEV and QAS tenants only, after one confirmation per session. The time left (10 minutes) shows on the button.
+- Every other write is still refused in the API layer. With the switch off, Trace explains where to turn it on and links to Cloud Integration.
+
+**Messages and trace**
+- The list shows Application ID and message type, Sender → Receiver and up to three business keys (IDoc number, order number …) from custom header properties, read in the same request.
+- Tenants that answer HTTP 501 for the run step list: iFlowScope retries without $inlinecount and $expand, and explains it plainly with a link to the message when the steps are not served.
+- Colour-coded triage label per failed run, marked "may clear" when a retry is likely to help (timeouts, 503 / 429); otherwise it fails until fixed. Step-through on the canvas; what each step changed in the body.
+
+**Interface spec and documentation**
+- Endpoints are always shown: from the tenant when it serves them, otherwise derived from the sender channels (with a note). The Endpoints and APIs page falls back the same way instead of a 404.
+- Channel addresses show the real value instead of {{parameter}} (tenant configuration first, then the iFlow default), with Authentication and Credential / alias columns.
+- Message mappings are part of the specification (new section 4a, HTML and Markdown): one row per target field, Source field (occurrence) → Target field (occurrence), the kind (Direct 1:1, Constant, Function, User-defined function …) and the rule.
+- Target fields of the XSD that have no mapping rule are listed under each mapping, required ones in red.
+- Diagram: long step and channel names wrap inside their boxes; the full name shows on hover.
+
+**Trends, last traffic and version diff**
+- Process health opens with the open iFlow's trend: last 24 hours (messages, failure rate, average and p95 duration) and a 7-day chart, coloured against editable SLA limits. Finished days are cached, so the tenant is asked once per day. "Why does it fail?" groups the latest failed runs (up to 10) by cause.
+- Tenant → Idle iFlows shows the last message of each iFlow (small requests, three at a time) and exports it to CSV. The result is kept for the day; Count again reads it fresh.
+- Interface spec → Compare: "Version on this tenant" compares the design-time draft with the deployed version (or a saved version).
+
+**Search**
+- Ctrl+K: type `#` and text to search the code and content of the last tenant read (scripts, XSLT, mappings, properties, value mappings). It sends no requests to the tenant.
+- Paste an endpoint URL or path to find the iFlow that serves it.
+
+**XSD Studio**
+- Simple mode (Field · Check · Download · Test) and Advanced mode with every tool.
+- New Structure | Value view in Test, in the style of the ESR test tab: the schema (Structure | Occurrence | Type) and the message (Structure | Value) side by side, editable values, problems marked on their rows, the matching schema row highlighted, Tree and XML text tabs.
+
+**Load on the tenant**
+- At most 6 requests at a time per tab, Retry-After honoured, error texts and working query variants remembered per tab session.
+- "What iFlowScope sent" lists the tenant requests of this tab.
+
+## 1.0.2 – Simpler and read-only (December 2026)
 
 Google Chrome (Manifest V3) · non-production tenants (DEV / QAS / PRE) · free, proprietary (closed-source)
 
@@ -38,7 +124,6 @@ They duplicated Cloud Integration and SAP Cloud Transport Management, and they w
 **Removed**
 - Simulation (API test runner), Scenario Library and Flow Generator, Event Monitor (Event Mesh / Advanced Event Mesh), Integration Content and Watch (desktop and webhook notices), the AI Assistant page (AI stays available inside the pages that use it), Mock payloads, the regex and Groovy lint tools, Data Store / Variables / Locks views, Package Inventory collections, the floating launcher button (the collapsed mini panel pill stays) and the floating log-level / inline-trace bar on the designer (inline debugging starts from the mini panel's Canvas action and shows a small run chip).
 - Settings: Developer features, floating launcher, canvas toolbar, experimental pages, Local sync options, Watch / webhook section, PowerTrace and runtime-key options. Settings now has four sections: Read-only & non-production, General, AI Plugin, Advanced.
-- **If you used Developer features in 1.0.1:** the Script Runner helper iFlow you may have deployed stays on your DEV tenant (undeploy and delete it there), and you can delete the CPI service keys you created for iFlowScope in the SAP BTP cockpit. To clear their saved copies from the browser, use Settings → Data → Reset everything (or remove and reinstall the extension).
 
 **Permissions**
 - `notifications` removed. Permissions are now `storage` and `unlimitedStorage`, the SAP Cloud Integration hosts, and optional access only to the AI provider you choose (Anthropic, OpenAI, Azure OpenAI, Google Gemini; SAP AI Core runs on SAP hosts).

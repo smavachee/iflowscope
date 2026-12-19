@@ -1,26 +1,24 @@
-# iFlowScope – Developer Tools for SAP CPI, iFlows and Integration Suite
+# iFlowScope for SAP CPI – Integration Suite Monitor & Debugger
 
 <img src="images/logo.png" alt="iFlowScope" width="96" align="right">
 
-**Free, read-only Chrome extension for SAP Cloud Integration (CPI / SAP Integration Suite) on non-production tenants (DEV / QAS / PRE).**
-Version **1.0.2** · Google Chrome (Manifest V3) · free, proprietary (closed-source)
+**Free Chrome extension for SAP Cloud Integration (CPI / SAP Integration Suite) on non-production tenants (DEV / QAS / PRE).**
+Version **1.0.3** · Google Chrome, Microsoft Edge, Brave and other Chromium browsers (Manifest V3) · free, proprietary (closed-source)
 
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/search/iFlowScope)** · [Configuration guide](CONFIG_GUIDE.md) · [XSD Studio guide](XSD_STUDIO.md) · [Changelog](CHANGELOG.md) · [Privacy policy](PRIVACY.md) · [Terms of use](TERMS.md) · [Report an issue](https://github.com/smavachee/iflowscope/issues)
 
-Open an iFlow in Cloud Integration and iFlowScope is already there: the last runs, the error behind a failed message, the exact step where it broke and the route the message took. Map how your iFlows call each other through ProcessDirect and JMS, follow one order across every iFlow it touched, and generate the technical documentation straight from the iFlow. No manual needed for day-to-day use; the [configuration guide](CONFIG_GUIDE.md) covers the short one-time setup.
+Open an iFlow in Cloud Integration and iFlowScope is already there: the last runs, the error behind a failed message, the exact step where it broke and the route the message took. No manual needed for day-to-day use; the [configuration guide](CONFIG_GUIDE.md) covers the one-time optional setup.
 
 > This repository holds the **documentation, terms and support channel** for iFlowScope. The extension's source code is private and is not published here.
-
-![Why did it fail? The answer, right next to Deploy](images/screens/screenshot-1-mini-panel.png)
 
 ---
 
 ## Four core principles
 
-1. **Read-only, always** – iFlowScope only reads your tenant. It never deploys, saves, deletes or transports anything; for those steps it links you to the right screen in Cloud Integration.
+1. **Read-only by default, with an optional Trace switch on DEV/QAS** – iFlowScope only reads your tenant. The one optional change is the Trace switch (off by default, Settings), which sets the log level to TRACE on DEV/QAS when you click Trace. It never deploys, saves, deletes or transports anything; for those steps it links you to the right screen in Cloud Integration.
 2. **Your existing SAP authorizations** – it works inside your signed-in SAP session and role collections and sees only what your SAP user may see. No extra credentials and no service keys.
 3. **Strict zero-data policy** – no analytics, no telemetry, no iFlowScope server, no remote code. Data moves only between your browser and your SAP tenant. See [PRIVACY.md](PRIVACY.md).
-4. **Complements standard SAP** – it adds what developers miss day to day (error card, route of a run, inline debugging, run comparison, end-to-end hops, generated documentation) and links back to Cloud Integration for everything SAP already does well. Some overlap with standard screens is natural; iFlowScope does not replace them.
+4. **Complements standard SAP** – it adds what developers miss day to day (error card, route of a run, inline debugging, run comparison, end-to-end hops) and links back to Cloud Integration for everything SAP already does well. Some overlap with standard screens is natural; iFlowScope does not replace them.
 
 ## Non-production only (DEV / QAS / PRE)
 
@@ -28,59 +26,15 @@ iFlowScope is built for development, test and pre-production tenants. The guardr
 
 - A tenant whose name contains **`prd`** or **`prod`** (pre-prod excepted), **`production`** or **`live`**, or that you marked as PRD, is **always blocked**. The panel does not start; there is no override.
 - A tenant recognized as DEV / QAS / PRE (`dev`, `sbx`, `sandbox`, `trial`, `qa`, `qas`, `test`, `tst`, `uat`, `stg`, `pre`, `preprod` …) runs normally.
-- A tenant with any other name (for example `mycorp-a1b2c3`) stays **paused** until you confirm it as non-production. Confirmed tenants are kept in **Settings → Read-only & non-production** (allow-list) and can be removed there. A production-looking name can never be added.
+- A tenant with any other name (for example `mycorp-a1b2c3`) stays **paused** until you confirm it as non-production. Confirmed tenants are kept in **Settings → Non-production guardrail** (allow-list) and can be removed there. A production-looking name can never be added.
 
 Never confirm a production tenant. If your production tenant has an unusual name, simply do not confirm it.
-
-## What it does
-
-The full panel has five sections and 12 pages, plus the optional AI Plugin and Settings in the footer.
-
-| Area | Highlights |
-|---|---|
-| **Mini panel** (below Deploy) | Status of the open iFlow, last runs, error card on hover with likely cause and failing step, route of the selected run, one row of actions: Log · Run · Canvas · Compare · Hops. Quick links: Messages · Flow Map · Spec |
-| **Diagnose → Messages** | Recent runs, error analysis with a built-in knowledge base, step pop-up (Body / Headers / Properties / Log), compare a failed run with the last successful one, saved views, ⇄ Track a message |
-| **Flows** | **Process Landscape** (which systems send to and receive from which packages) · **Flow Map** (ProcessDirect chains, ProcessDirect + JMS map, who uses an address, queue or credential) · **Track a message** across every hop by MPL ID, correlation ID or business key · **Process health** of saved business processes |
-| **Documentation** | **Interface spec** of the open iFlow (technical specification as HTML, PDF via print or Markdown, whole package as a ZIP; overview, quality check, diagram, scripts and resources, parameters, message mapping documentation) · **Package Inventory** for the whole tenant with a 20-sheet Excel export · **Environment diff** (package, iFlow or parameters compared with another tenant) · **XSD Studio** |
-| **Tenant** | **Health:** needs attention (failed and retrying runs, JMS queues with thresholds), deployment errors, certificate expiry radar, runtime artifacts, tenant tier and banner · **Endpoints and APIs** with the API self-test |
-| **Toolbox** | Format, XPath, XML ⇄ JSON, encode, JWT, Reference (Code Snippets – Groovy, UDFs, XSLT, PO ⇄ CPI – and Simple Expressions), Value mappings (lookup and duplicate check), Partner Directory – all read-only. "Explain an error" is in the Ctrl+K search |
-| **XSD Studio** | Full-page schema workbench in its own tab: generate an XSD from XML, JSON, CSV, Excel, flat file, WSDL, OData or JSON Schema; drag-and-drop restructuring; promote / demote, merge / split, flatten / unflatten; minOccurs / maxOccurs; namespace repair; live validation with one-click fixes and a check before every export; XSD comparison with breaking-change detection; IDoc, CPI mapping and ESR helpers; outputs XSD, JSON Schema, sample XML / JSON, documentation and mapping CSV. See [XSD_STUDIO.md](XSD_STUDIO.md) |
-
-## Screenshots
-
-All screenshots show a fictional demo tenant (`demo-dev`): 5 packages and 18 iFlows linked through ProcessDirect and JMS.
-
-**Process flows and tracking**
-
-![Every ProcessDirect dependency, traced](images/screens/02-processdirect-dependencies.png)
-
-![End-to-end chains across ProcessDirect and JMS](images/screens/05-processdirect-and-jms-chain.png)
-
-![Track one order across every iFlow it touched](images/screens/06-track-one-order.png)
-
-![Hop graph and timeline: see exactly where it failed](images/screens/07-hop-graph-and-timeline.png)
-
-**Documentation**
-
-![Technical specification in one click](images/screens/01-interface-specification.png)
-
-![Technical specification: overview](images/screens/02-techspec-overview.png)
-
-![Package inventory for the whole tenant](images/screens/11-package-inventory.png)
-
-![Environment diff: DEV against QAS](images/screens/17-environment-diff-compare.png)
-
-**Diagnose and XSD Studio**
-
-![Inline debugging on the iFlow canvas](images/screens/screenshot-2-canvas-debug.png)
-
-![XSD Studio](images/xsd-01-studio.png)
 
 ## Optional AI Plugin
 
 Out of the box, iFlowScope runs completely standalone using local rule-based checks. While live tenant metadata is read directly from your active SAP session, any tool-generated code or screen recommendations are rule-based approximations and may vary depending on your SAP release and system version.
 
-To unlock higher contextual accuracy for scripts, libraries and root-cause suggestions, you can enable the optional **AI Plugin** (the **AI Plugin** entry at the bottom of the menu, or **Settings → ✨ AI Plugin**):
+To unlock higher contextual accuracy for scripts, libraries and root-cause suggestions, you can enable the optional **AI Plugin** in **Settings → ✨ AI Plugin**:
 
 - **Off by default.** Turn it on only if your organization permits the use of AI tools.
 - **You choose the provider:** Gemini Nano on your own computer (Chrome built-in, nothing leaves the PC), Google Gemini API, Anthropic Claude, OpenAI / Azure OpenAI or SAP AI Core – with your organization's own key.
@@ -90,46 +44,73 @@ To unlock higher contextual accuracy for scripts, libraries and root-cause sugge
 
 While live tenant data is read directly from your SAP session, any tool-generated code or screen recommendations are rule-based approximations and may vary by SAP release/version. Due to standalone extension limitations, results may not always be 100% accurate – for higher precision, you may enable the optional AI Plugin in Settings (if permitted by your organization). **Always validate in DEV / QAS / PRE before use.**
 
+## What it does
+
+| Area | Highlights |
+|---|---|
+| **Mini panel** (below Deploy) | Status of the open iFlow, last runs, error card on hover with likely cause and failing step, route of the selected run, one row of actions: Log · Run · Canvas · Compare · Hops. Quick links: Messages · Flow Map · Spec |
+| **Start here** | Trace (optional one-click TRACE on DEV / QAS), Messages, Interface Spec, Flow Map – the four pages used every day, at the top of the menu |
+| **Messages** | Recent runs with business keys, a colour-coded cause per failed run, **root cause by layer** (CPI code · network / Cloud Connector · TLS · authentication · target system) with the channel's host, port, proxy type, Location ID and alias, **Copy root-cause summary**, step pop-up (Body / Headers / Properties / Log), compare a failed run with the last good one, **Save as test case**, **redacted run download** (HTML or ZIP) |
+| **Flows** | Process Landscape (systems ↔ packages), **Follow a Message** across iFlows with a **hop chain** (ProcessDirect / JMS link and wait time per hop, *Diagnose this hop*), Flow Health with a 7-day trend and SLA |
+| **Documentation** | Interface Spec: **Technical Specification + Mapping Document as HTML, Word, Markdown or Print / PDF**, optional *Document details* (created by, version, reference, purpose, business process), **test cases and a Unit Test Document**, *Copy as cURL* and *Export Postman collection* (credentials as placeholders), **alias check**, **timer and polling schedules with missed runs**. Package Inventory with a **package cutover check** (Excel matrix). Environment Diff **live against another open tenant**, scripts and mappings compared by content, alias presence, Match / Drift per iFlow. XSD Studio |
+| **Tenant** | Health: **Needs attention** cards (expiring certificates with the iFlows they break, log level left on TRACE / DEBUG, JMS backlog, deployment errors, failed runs), certificate radar, JMS queues, runtime artifacts with idle, **ghosted and duplicate** iFlows. Endpoints and APIs with the API self-test |
+| **Toolbox** | Format, XPath, XML ⇄ JSON, encode, JWT, Reference (Code Snippets – Groovy, UDFs, XSLT, PO ⇄ CPI – and Simple Expressions), Value mappings (lookup and duplicate check), Partner Directory – all read-only. "Explain an error" is in the Ctrl+K search |
+| **XSD Studio** | Full-page schema workbench in its own tab: generate an XSD from XML, JSON, CSV, Excel, flat file, WSDL, OData or JSON Schema; drag-and-drop restructuring; promote / demote, merge / split, flatten / unflatten; minOccurs / maxOccurs; namespace repair; live validation with one-click fixes and a check before every export; XSD comparison with breaking-change detection; IDoc, CPI mapping and ESR helpers; outputs XSD, JSON Schema, sample XML / JSON, documentation and mapping sheet (HTML, Word, Markdown, Print / PDF, CSV). Opens in Advanced mode with the grid canvas. See [XSD_STUDIO.md](XSD_STUDIO.md) |
+
 ## Install
 
-1. Open the [Chrome Web Store](https://chromewebstore.google.com/search/iFlowScope), search **iFlowScope**, click **Add to Chrome**.
+1. Open the [Chrome Web Store](https://chromewebstore.google.com/search/iFlowScope), search **iFlowScope**, click **Add to Chrome**. Microsoft Edge, Brave and other Chromium browsers install from the same Chrome Web Store page (Edge: allow extensions from other stores when asked).
 2. Pin it to the toolbar.
 3. Open an iFlow on your DEV / QAS / PRE tenant – the mini panel appears below **Deploy**.
 
-One-time optional setup (non-production allow-list, tenant tier, AI Plugin): **[CONFIG_GUIDE.md](CONFIG_GUIDE.md)**.
+One-time optional setup (non-production allow-list, AI Plugin): **[CONFIG_GUIDE.md](CONFIG_GUIDE.md)**.
 
-## What's new in 1.0.2
+## What's new in v1.0.3 – from diagnosis to handover
 
-1.0.2 is an update of 1.0.1; Chrome installs it automatically and your settings carry over.
+- **One menu model.** *Start here* (Trace, Messages, Interface Spec, Flow Map), then Flows, Documentation, Tenant and Toolbox. "Message Trace" is now **Follow a Message**; "Process health" is **Flow Health**.
+- **Find the failing layer.** A failed run shows which layer broke – CPI code, network or Cloud Connector, TLS, authentication or the target system – with the channel configuration and a one-click summary for the Basis or network team.
+- **Documents you can hand over.** Technical Specification + Mapping Document as HTML, Word (.docx), Markdown or Print / PDF, with your own document details. Test cases saved from traced runs become a Unit Test Document, a cURL command or a Postman collection.
+- **Get ready for a cutover.** Package cutover check (endpoints, unresolved parameters, missing aliases, expiring certificates, Location IDs) with an Excel matrix; alias check per iFlow; live Environment Diff with Match / Drift per iFlow.
+- **Know what needs attention.** Expiring certificates with the iFlows they break, log levels left on TRACE / DEBUG, JMS backlog, timer schedules with missed runs, ghosted and duplicate artifacts.
+- **Easier on the eyes.** Softer dark mode, a clearer 7-day chart, Messages that fit a 14-inch laptop, labels in the diagram wrapped by their real width. XSD Studio opens in Advanced mode with the grid canvas.
+- **Still light on your tenant.** Everything new reads data iFlowScope already loads, or one cached request (10 minutes to a day). Nothing new writes to the tenant.
 
-- **Read-only, always.** Developer features, deploy, transport, layout changes, Local sync, PowerTrace, endpoint tests and the CPI service keys are gone. iFlowScope never writes to your tenant.
-- **A shorter menu:** five sections and 12 pages – Diagnose, Flows, Documentation, Tenant, Toolbox – plus the AI Plugin and Settings. Favorites move to the new pages automatically.
-- **Merged and new pages:** Interface spec, Flow Map, Track a message, Process health and the new Environment diff.
-- **Fewer permissions:** the notifications permission and the webhook and event-broker hosts are no longer requested.
-- **New name in the Chrome Web Store:** *iFlowScope – Developer Tools for SAP CPI, iFlows and Integration Suite*.
+| Root cause by layer | Documents to hand over | Follow a Message |
+|---|---|---|
+| ![Root cause by layer](images/screens/103-root-cause-by-layer.png) | ![Specification as HTML, Word, Markdown or PDF](images/screens/103-documents.png) | ![Hop chain across iFlows](images/screens/103-follow-a-message.png) |
 
 Full list: [CHANGELOG.md](CHANGELOG.md).
 
-## Deploy and transport stay in SAP's tools
+## What's new in v1.0.2 – simpler and read-only
 
-iFlowScope does not deploy, undeploy or transport content (1.0.1 could, with Developer features switched on; 1.0.2 removed this). Cloud Integration and SAP Cloud Transport Management already do that well, and keeping those steps there keeps one deployment history and one audit trail. iFlowScope helps around both: the reference check in **Interface spec → Parameters**, the deployment error list in **Tenant → Health**, a link to deploy in Cloud Integration on **Interface spec → Overview**, and **Documentation → Environment diff** to see what differs between DEV, QAS and PRE before and after a transport.
+- **Read-only.** Developer features, deploy, transport, layout changes, Local sync, PowerTrace, endpoint tests and service keys are gone. iFlowScope never writes to your tenant; it links you to Cloud Integration for changes. [Why Deploy and Transport were removed](#why-deploy-and-transport-were-removed).
+- **A shorter menu:** five sections and 12 pages – plus the AI Plugin and Settings.
+- **Merged pages:** Interface spec now holds the iFlow overview, quality check, parameters and message mappings; Flow Map combines ProcessDirect chains, ProcessDirect + JMS and where-used; Health adds JMS queues and retrying runs; Toolbox holds the reference, value mappings and Partner Directory; the new Environment diff compares packages, iFlows and parameters across tenants.
+- **Removed:** Simulation, Scenario Library and Flow Generator, Event Monitor, Integration Content / Watch (desktop and webhook notices), AI Assistant page, Mock payloads, regex and Groovy lint tools, Data Store / Variables / Locks views, Package Inventory collections, the floating launcher and the canvas log-level bar.
+- **Fewer permissions:** storage only, plus SAP Cloud Integration hosts and optional access to the AI provider you choose. The notifications permission and webhook hosts are no longer requested.
+
+Full list: [CHANGELOG.md](CHANGELOG.md).
+
+### Why Deploy and Transport were removed
+
+1.0.1 could deploy on DEV and copy content DEV → QAS when you switched on Developer features. In practice this duplicated what Cloud Integration and SAP Cloud Transport Management already do, and it was the only reason iFlowScope needed write access, service keys and a protected-tenant prompt. Keeping deployment and transport in SAP's own tools keeps one deployment history and one audit trail. iFlowScope still helps around both: the reference check in Interface spec → Parameters, the deployment error list in Tenant → Health, and Documentation → Environment diff to see what differs between DEV, QAS and PRE before and after a transport.
 
 ## Known limitations (v1.0.x scope)
 
 Please don't log these as bugs – they are deliberate v1 boundaries:
 
-- **Google Chrome only.** Microsoft Edge, Brave and other Chromium browsers are planned for upcoming releases.
+- **Chromium browsers only** (Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi). Firefox and Safari are not supported.
 - **Non-production only.** Production tenants are blocked by design.
-- **Read-only.** Deploy, configuration changes, log level and transports are done in Cloud Integration; iFlowScope links you there.
 - **SAP-hosted addresses only:** `*.hana.ondemand.com` and `*.sapcloud.cn`. Custom domains are not supported yet.
 - **AI providers:** only the standard endpoints (Gemini, Claude, OpenAI / Azure OpenAI, SAP AI Core). Corporate proxies or custom AI hosts are not supported yet.
-- **Log level** is shown read-only; change it in Cloud Integration (Monitor → Manage Integration Content).
+- **Log level:** the only change iFlowScope can make is the optional Trace switch (off by default) – TRACE for 10 minutes on DEV / QAS. Other log levels are changed in Cloud Integration (Monitor → Manage Integration Content).
+- **Live checks:** iFlowScope never pings a receiver. Root cause, alias and cutover checks use what the tenant already reports; for a live connection test it links to SAP's Connectivity Test.
 - **Generated code and recommendations** are reference patterns – see the accuracy disclaimer above.
-- **XSD Studio:** .xlsx only (no .xls); `import` / `include` references are not fetched; nested `xs:choice` / `xs:all` are simplified to sequences; one target namespace per schema; the XML validator does not check identity constraints. Full list in [XSD_STUDIO.md](XSD_STUDIO.md#known-limitations).
+- **XSD Studio:** .xlsx only (no .xls); `import` / `include` references are not fetched; nested `xs:choice` / `xs:all` are simplified to sequences; one target namespace per schema; the XML validator does not check identity constraints. Full list in [XSD_STUDIO.md](XSD_STUDIO.md#known-limitations-101).
 
 ## Roles you need
 
-iFlowScope shows only what your SAP user may see. Typical role templates: `MonitoringDataRead` (messages, runtime), `WorkspacePackagesRead` (design-time, specifications, inventories), `ReadSecurityMaterial` (certificates). **Tenant → Endpoints and APIs → API self-test** shows exactly what is missing.
+iFlowScope shows only what your SAP user may see. Typical role templates: `MonitoringDataRead` (messages, runtime), `WorkspacePackagesRead` (design-time, specs), `ReadSecurityMaterial` (certificates). **Tenant → Endpoints and APIs → API self-test** shows exactly what is missing.
 
 ## Support and feedback
 
@@ -145,7 +126,8 @@ iFlowScope is **free, proprietary (closed-source) software**, licensed – not s
 
 | Version | Date | Notes |
 |---|---|---|
-| **1.0.2** | December 2026 | Update: read-only always, new name, five sections and 12 pages, process flows and tracking, one-click documentation, Environment diff; write features, service keys and the notifications permission removed |
+| **1.0.3** | December 2026 | One menu model, root cause by layer, Word / Markdown / PDF documents, test cases and Unit Test Document, cutover and alias checks, live Environment Diff, Needs attention cards, softer dark mode, Edge and Brave |
+| **1.0.2** | December 2026 | Read-only always, 12-page menu, merged pages, removed write and parked features |
 | **1.0.1** | December 2026 | First public release – Google Chrome, non-production tenants (DEV / QAS / PRE), read-only by default, XSD Studio, optional AI Plugin |
 
 ---

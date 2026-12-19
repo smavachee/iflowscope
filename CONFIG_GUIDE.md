@@ -1,16 +1,18 @@
-# iFlowScope 1.0.2 – Configuration Guide
+# iFlowScope 1.0.3 – Configuration Guide
 
 Step-by-step setup, non-production guardrails and AI Plugin configuration.
 
 **Part A (Steps 1–4) is all you need** – about 5 minutes, read-only, no keys. Part B (Step 5) is the optional AI Plugin.
 
-> iFlowScope is **read-only, always**: there are no service keys, write permissions or developer switches to set up. **Updating from 1.0.1?** Developer features, the API key and runtime key connections, the Script Runner, deploy and transport were removed in 1.0.2, so there is nothing to set up for them any more. Deploy and transport stay in Cloud Integration (and SAP Cloud Transport Management); use **Documentation → Environment diff** to see what differs between tenants.
+> **New in 1.0.3:** Microsoft Edge, Brave and other Chromium browsers are supported, and the menu starts with *Start here* (Trace, Messages, Interface Spec, Flow Map). There is still nothing to set up: everything new is read-only. The one optional change to a tenant is the **Trace switch** (Settings → Read-only & non-production, off by default), which sets TRACE for 10 minutes on DEV and QAS when you click Trace.
+>
+> **Since 1.0.2:** iFlowScope is read-only. Developer features, the API key and runtime key connections, the Script Runner, deploy and transport were removed, so there is nothing to set up for them any more. Deploy and transport in Cloud Integration (and SAP Cloud Transport Management); use **Documentation → Environment diff** to see what differs between tenants. See [Why Deploy and Transport were removed](README.md#why-deploy-and-transport-were-removed).
 
 ## Before you start
 
 | You need | Notes |
 |---|---|
-| **Google Chrome** 120 or later | v1.0.x supports Chrome only. Edge, Brave and other Chromium browsers are planned. |
+| **Google Chrome**, **Microsoft Edge**, **Brave** or another Chromium browser, version 120 or later | Install from the Chrome Web Store. In Edge, click *Allow extensions from other stores* once. Firefox and Safari are not supported. |
 | A **non-production** Cloud Integration tenant | DEV, QAS or PRE on `*.hana.ondemand.com` / `*.sapcloud.cn`. Production is blocked. |
 | Your normal SAP user | At least `MonitoringDataRead` and `WorkspacePackagesRead`. |
 | Optional – your organization's approval for AI tools | Only for the AI Plugin (Step 5). |
@@ -22,7 +24,7 @@ Step-by-step setup, non-production guardrails and AI Plugin configuration.
 ## Step 1 – Add iFlowScope from the Chrome Web Store
 
 1. Open [chromewebstore.google.com](https://chromewebstore.google.com) and search **iFlowScope** – ①.
-2. Open **iFlowScope – Developer Tools for SAP CPI, iFlows and Integration Suite**.
+2. Open **iFlowScope for SAP CPI – Integration Suite Monitor & Debugger**.
 3. Click **Add to Chrome**, then **Add extension**.
 4. Click the puzzle icon in the toolbar and pin iFlowScope.
 
@@ -59,9 +61,9 @@ iFlowScope checks the tenant name before it starts:
 
 ![Unknown tenant paused, with Confirm button](images/cfg-04-guardrail-paused.png)
 
-Confirmed tenants are listed in **Settings → Read-only & non-production** – ①, where you can **Remove** them – ② or add a host name – ③. A production-looking name is always refused.
+Confirmed tenants are listed in **Settings → Non-production guardrail** – ①, where you can **Remove** them – ② or add a host name – ③. A production-looking name is always refused.
 
-![Settings: Read-only & non-production, with the allow-list](images/cfg-05-guardrail-settings.png)
+![Settings: non-production guardrail allow-list](images/cfg-05-guardrail-settings.png)
 
 > Never confirm a production tenant – even if its name does not contain prd or prod.
 
@@ -130,7 +132,7 @@ XSD Studio works out of the box and needs no keys or tenant. Open it from **full
 | No mini panel | Toolbar icon → **Enable on this site**, refresh. Check the tenant is on `*.hana.ondemand.com` / `*.sapcloud.cn`. |
 | ⏸ "paused on this tenant" | The name is not recognized – confirm it as non-production (Step 3) if it really is. |
 | ⛔ "off on production" | By design. iFlowScope is not available on production. |
-| Where is Deploy / Transport? | Removed in 1.0.2 – iFlowScope is read-only. Use the link to deploy in Cloud Integration on Interface spec → Overview, and compare tenants in Documentation → Environment diff. |
+| Where is Deploy / Transport? | Removed in 1.0.2 – iFlowScope is read-only. Use **Deploy / undeploy in Cloud Integration ↗** on Interface spec → Overview, and compare tenants in Documentation → Environment diff. |
 | A page shows 403 | Your SAP user lacks a role – Tenant → Endpoints and APIs → **API self-test** shows which. |
 | "The optional AI Plugin is off" | Step 5 – only if your organization permits AI tools. |
 | AI endpoint "not granted" | v1.0.x supports the standard provider endpoints only; custom AI hosts and proxies are planned. |
@@ -141,7 +143,7 @@ Mask client subaccount IDs, custom host names and e-mail addresses before postin
 
 ## Remove iFlowScope
 
-`chrome://extensions` → iFlowScope → **Remove**. This deletes all settings and saved AI keys. iFlowScope 1.0.2 never installs anything on your tenant. If you installed the Script Runner helper iFlow with version 1.0.1, it stays on your DEV tenant – undeploy and delete it there.
+`chrome://extensions` → iFlowScope → **Remove**. This deletes all settings and keys. If you installed the Script Runner helper iFlow with version 1.0.1, it stays on your DEV tenant – undeploy and delete it there.
 
 ---
 

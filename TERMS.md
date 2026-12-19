@@ -1,6 +1,6 @@
 # iFlowScope – Terms of Use and Licence
 
-*Version 1.1 · effective 5 December 2026 · applies to iFlowScope 1.0.2 and later (replaces version 1.0 of 4 December 2026)*
+*Version 1.2 · effective 20 December 2026 · applies to iFlowScope 1.0.3 and later (replaces version 1.1 of 5 December 2026)*
 *Publisher: SunilMavachee (GitHub: smavachee) · Contact: s.mavachee@gmail.com*
 
 By installing or using the iFlowScope browser extension ("the Software") you agree to these Terms. If you do not agree, do not install or use it.
@@ -30,7 +30,8 @@ The Software is designed for development, test and pre-production tenants. It bl
 
 ## 5. Your responsibility
 
-- You use the Software with your own SAP user and authorizations. The Software only reads your tenant; any change you make in SAP based on what it shows is your action and your responsibility.
+- You use the Software with your own SAP user and authorizations. The Software only reads your tenant, except for the optional Trace switch (off by default), which sets an iFlow's log level to TRACE on DEV and QAS tenants when you click Trace and confirm. Turning it on, and any change you make in SAP based on what the Software shows, is your action and your responsibility.
+- Documents, test cases, cURL commands, Postman collections and run downloads the Software generates are drafts for you to review. Run downloads mask personal data by pattern; check them before you share them.
 - You are responsible for complying with your organization's policies, in particular before enabling the optional AI Plugin.
 - **AI Plugin:** enable it only if your organization permits the use of AI tools. When enabled, only your prompt or the snippet you select is sent to the AI provider you configure; that provider's terms apply. AI output can be wrong.
 
@@ -66,6 +67,7 @@ This licence ends automatically if you breach these Terms. You can end it at any
 
 The publisher may update these Terms; the current version is always in this repository. Continued use after an update means you accept the updated Terms.
 
+- **Version 1.2 (20 December 2026, iFlowScope 1.0.3):** section 5 names the optional Trace switch and says that generated documents, test cases and run downloads are drafts to review.
 - **Version 1.1 (5 December 2026, iFlowScope 1.0.2):** section 5 reworded because the Software is now read-only (the references to Developer features were removed); "scenario patterns" removed from section 6 because the Scenario Library was removed.
 - **Version 1.0 (4 December 2026, iFlowScope 1.0.1):** first version.
 

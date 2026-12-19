@@ -1,4 +1,4 @@
-# iFlowScope – XSD Studio Guide
+# iFlowScope 1.0.3 – XSD Studio Guide
 
 <img src="images/logo.png" alt="iFlowScope" width="72" align="right">
 
@@ -16,12 +16,12 @@ It runs entirely in your browser and opens in its own tab. It does not need a CP
 
 Use any of these:
 
-- **Panel:** open the full panel, then go to **Documentation → XSD Studio**. This tab is a launcher. It shows a feature overview, a paste box, and the open iFlow's own XSD, WSDL and EDMX resources, each with an **Open in XSD Studio** button.
+- **Panel:** open the full panel, then go to **Documentation → XSD Studio** (marked *NEW*). This tab is a launcher. It shows a feature overview, a paste box, and the open iFlow's own XSD, WSDL and EDMX resources, each with an **Open in XSD Studio** button.
 - **Toolbar popup:** click the iFlowScope icon, then the **XSD Studio** card.
 - **Keyboard:** press **Alt + Shift + X** on any page. You can change the shortcut at `chrome://extensions/shortcuts`.
 - **From a payload:** in the payload viewers (for example in Trace), the **XSD** button on an XML or JSON payload sends that payload straight to the studio.
 
-The studio always opens as a full browser tab, not inside the side panel. The Ctrl+K search (Alt + Shift + K) lists it as *Open XSD Studio*, which opens the launcher page.
+The studio always opens as a full browser tab, not inside the side panel. Since 1.0.3 it opens in **Advanced** mode with the **Grid** canvas (Structure | Occurrence | Type); **Simple** and **Tree** are one click away in the top bar and your choice is remembered on this computer. Since 1.0.2 the Ctrl+K search (Alt + Shift + K) lists it as *Open XSD Studio*, which opens the launcher page.
 
 ## The screen at a glance
 
@@ -185,7 +185,7 @@ Use the **Export ▾** menu (**Ctrl + E**). The **Output** tab previews each for
 | **XSD** | With nested (anonymous) types or with named complex types |
 | **JSON Schema** | Draft 2020-12 |
 | **Sample XML / Sample JSON** | For testing mappings and iFlows |
-| **Documentation** | Markdown or HTML field table with path, type, occurrence and description |
+| **Documentation** | Field table with path, type, occurrence and description plus a mapping sheet – as **HTML, Word, Markdown or Print / PDF** (1.0.3). Optional *Document details* (created by, version, reference, purpose, business process) are added to every format |
 | **Mapping CSV** | Source paths for mapping specifications |
 | **ZIP bundle** | All of the above in one file |
 
@@ -214,7 +214,7 @@ Your current work is autosaved in this browser. **Ctrl + S** saves a named draft
 | Ctrl + F | Find (filters the tree) |
 | Alt + Shift + X | Open XSD Studio from any page |
 
-## Known limitations
+## Known limitations (1.0.1)
 
 - Excel import supports **.xlsx** only. The older .xls format is not supported.
 - `import` and `include` references in WSDL and XSD files are not fetched. Only the inline schema is used.
