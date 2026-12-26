@@ -1,4 +1,4 @@
-# iFlowScope 1.0.3 – XSD Studio Guide
+# iFlowScope 1.0.4 – XSD Studio Guide
 
 <img src="images/logo.png" alt="iFlowScope" width="72" align="right">
 
@@ -16,12 +16,12 @@ It runs entirely in your browser and opens in its own tab. It does not need a CP
 
 Use any of these:
 
-- **Panel:** open the full panel, then go to **Documentation → XSD Studio** (marked *NEW*). This tab is a launcher. It shows a feature overview, a paste box, and the open iFlow's own XSD, WSDL and EDMX resources, each with an **Open in XSD Studio** button.
+- **Panel:** open the full panel, then go to **Documentation → XSD Studio**. This tab is a launcher. It shows a feature overview, a paste box, and the open iFlow's own XSD, WSDL and EDMX resources, each with an **Open in XSD Studio** button.
 - **Toolbar popup:** click the iFlowScope icon, then the **XSD Studio** card.
 - **Keyboard:** press **Alt + Shift + X** on any page. You can change the shortcut at `chrome://extensions/shortcuts`.
 - **From a payload:** in the payload viewers (for example in Trace), the **XSD** button on an XML or JSON payload sends that payload straight to the studio.
 
-The studio always opens as a full browser tab, not inside the side panel. Since 1.0.3 it opens in **Advanced** mode with the **Grid** canvas (Structure | Occurrence | Type); **Simple** and **Tree** are one click away in the top bar and your choice is remembered on this computer. Since 1.0.2 the Ctrl+K search (Alt + Shift + K) lists it as *Open XSD Studio*, which opens the launcher page.
+The studio always opens as a full browser tab, not inside the side panel. Since 1.0.3 it opens in **Advanced** mode with the **Grid** canvas (Structure | Occurrence | Type); **Simple** and **Tree** are one click away in the top bar and your choice is remembered on this computer. Since 1.0.4 it starts with both side windows folded; click **Source** or **Properties** at the edge to open them. Since 1.0.2 the Ctrl+K search (Alt + Shift + K) lists it as *Open XSD Studio*, which opens the launcher page.
 
 ## The screen at a glance
 
@@ -172,9 +172,9 @@ Renames and moves are detected heuristically (same type and position, or a simil
 
 ## 8. ✨ AI (optional)
 
-When the optional [AI Plugin](CONFIG_GUIDE.md#part-c--optional-ai-plugin) is switched on, a **✨ AI** button appears next to the command bar. You can then type free sentences such as *"the customer block should be a list and email optional"*. The AI translates the sentence into the commands above, and the studio shows them in a review dialog. You can edit the commands before they run, and every change can be undone.
+When the optional [Assistant](CONFIG_GUIDE.md#part-b--optional-assistant) is switched on, a **✨ AI** button appears next to the command bar. You can then type free sentences such as *"the customer block should be a list and email optional"*. The AI translates the sentence into the commands above, and the studio shows them in a review dialog. You can edit the commands before they run, and every change can be undone.
 
-Only the **schema outline** is sent to the provider you configured: the target namespace, element and attribute names, types and occurrences. Sample values are never sent. With the AI Plugin off (the default), the button is hidden and the rule-based command bar works as usual.
+Only the **schema outline** is sent to the provider you configured: the target namespace, element and attribute names, types and occurrences. Sample values are never sent. With the Assistant off (the default), the button is hidden and the rule-based command bar works as usual.
 
 ## 9. Export
 
@@ -224,7 +224,7 @@ Your current work is autosaved in this browser. **Ctrl + S** saves a named draft
 - The built-in XML validator checks structure, types, facets and occurrences. It does not check identity constraints (`key`, `keyref`, `unique`).
 - JSON Schema validation covers the common subset: type, required, properties, items, enum, pattern, length and range.
 - OData navigation properties are expanded one level deep.
-- Free-sentence editing needs the optional AI Plugin. Rule-based commands work without it.
+- Free-sentence editing needs the optional Assistant. Rule-based commands work without it.
 - A schema generated from samples reflects only those samples. Review types and occurrences before use.
 
 ---

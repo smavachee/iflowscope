@@ -2,6 +2,31 @@
 
 All notable changes to iFlowScope are listed here. Versions follow `MAJOR.MINOR.PATCH`; the Chrome Web Store version always increases.
 
+## 1.0.4 – Easier to find, easier to read (December 2026)
+
+Google Chrome, Microsoft Edge, Brave and other Chromium browsers (Manifest V3) · free, proprietary (closed-source)
+
+**Navigation**
+- The mini panel opens with All Pages. A click on a run folds the list and shows its steps and actions; a second click closes the run. Every page opens in the full window; closing it brings the mini panel back.
+- **Full window** and **Restore** stand in the blue header. The round button can be dragged along the left and right edge, reset or hidden on a page.
+- A page opened from a message steps in front of the dialog and offers the way back.
+- New page names: Specification (Interface Spec), Dependencies (Flow Map), Landscape (Process Landscape), Journey (Follow a Message), Performance (Flow Health), Inventory (Package Inventory), Compare (Environment Diff), Health (Tenant Health), Assistant, Preferences. Favorites move automatically.
+- XSD Studio opens with both side windows folded.
+
+**Click a number**
+- Tiles on Messages, Landscape, Inventory, Health, Certificates, Specification, Dependencies and Performance filter the list below them or open the matching list. The active filter has a chip that clears it.
+
+**Readable everywhere**
+- Tables keep room for long names (two lines, the full name on hover). Columns that do not fit move behind ▸ in the same row.
+- Package boxes of the Landscape and cards of the Dependencies map have one size and show long names on two lines.
+
+**Documentation**
+- Parameters are shown with their actual value. Channel fields use SAP's names, in the order the message flows. Nothing is cut.
+
+**Also**
+- A failed run opens on its root cause. Needs attention lists the most urgent first; log levels only for TRACE and DEBUG.
+- Nothing about AI is shown while the Assistant is off. A short "What's new" appears once after the update.
+
 ## 1.0.3 – From diagnosis to handover (December 2026)
 
 Google Chrome, Microsoft Edge, Brave and other Chromium browsers (Manifest V3) · free, proprietary (closed-source)
